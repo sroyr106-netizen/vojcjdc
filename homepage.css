@@ -1,0 +1,512 @@
+/* ========================================
+   HOMEPAGE STYLES - AI ATTENDANCE SYSTEM
+   ======================================== */
+
+/* Cosmic Background */
+.cosmic-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: radial-gradient(ellipse at bottom, #1e3a8a 0%, #0a0e27 50%, #020617 100%);
+    overflow: hidden;
+}
+
+.stars {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image:
+        radial-gradient(2px 2px at 20px 30px, #eee, rgba(0, 0, 0, 0)),
+        radial-gradient(2px 2px at 60px 70px, #fff, rgba(0, 0, 0, 0)),
+        radial-gradient(1px 1px at 50px 50px, #fff, rgba(0, 0, 0, 0)),
+        radial-gradient(1px 1px at 130px 80px, #fff, rgba(0, 0, 0, 0)),
+        radial-gradient(2px 2px at 90px 10px, #fff, rgba(0, 0, 0, 0));
+    background-repeat: repeat;
+    background-size: 200px 200px;
+    animation: twinkle 5s infinite;
+}
+
+@keyframes twinkle {
+
+    0%,
+    100% {
+        opacity: 0.7;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+.particles {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+.particles::before,
+.particles::after {
+    content: '';
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    box-shadow:
+        100px 100px 0 rgba(0, 245, 255, 0.5),
+        200px 300px 0 rgba(139, 92, 246, 0.5),
+        400px 200px 0 rgba(255, 0, 110, 0.5),
+        600px 400px 0 rgba(0, 132, 255, 0.5),
+        300px 500px 0 rgba(168, 85, 247, 0.5),
+        500px 100px 0 rgba(0, 245, 255, 0.5),
+        700px 300px 0 rgba(255, 0, 110, 0.5),
+        150px 450px 0 rgba(139, 92, 246, 0.5);
+    animation: particle-float 20s linear infinite;
+}
+
+.particles::after {
+    animation-delay: 10s;
+}
+
+/* Homepage Container */
+.homepage-container {
+    min-height: 100vh;
+    padding: 2rem;
+    position: relative;
+}
+
+/* Header */
+.homepage-header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem 0;
+    margin-bottom: 3rem;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.logo-icon {
+    animation: pulse-glow 2s infinite, float 3s ease-in-out infinite;
+}
+
+.logo h1 {
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    letter-spacing: 0.1em;
+}
+
+/* Main Content */
+.homepage-main {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+}
+
+/* Login Panels Section */
+.login-section {
+    width: 100%;
+}
+
+.login-panels {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 3rem;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.login-panel {
+    position: relative;
+    padding: 3rem 2rem;
+    text-align: center;
+    cursor: pointer;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.login-panel::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(0, 132, 255, 0.1), transparent 70%);
+    opacity: 0;
+    transition: opacity 0.4s;
+}
+
+.login-panel:hover::before {
+    opacity: 1;
+    animation: rotate-ring 4s linear infinite;
+}
+
+.panel-icon {
+    margin: 0 auto 1.5rem;
+    animation: bounce-in 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.panel-icon svg {
+    filter: drop-shadow(0 0 20px currentColor);
+    transition: transform 0.3s;
+}
+
+.login-panel:hover .panel-icon svg {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.panel-title {
+    font-size: 1.75rem;
+    margin-bottom: 1rem;
+    background: var(--gradient-neon);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.panel-desc {
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.login-panel .btn {
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-glow {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center, rgba(255, 255, 255, 0.3), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.login-panel:hover .btn-glow {
+    opacity: 1;
+    animation: pulse-glow 1.5s infinite;
+}
+
+.panel-particles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.4s;
+}
+
+.login-panel:hover .panel-particles {
+    opacity: 1;
+}
+
+/* Face Scan Section */
+.face-scan-section {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.face-scan-container {
+    padding: 3rem;
+}
+
+.section-title {
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    text-align: center;
+    margin-bottom: 0.5rem;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+    font-size: 1rem;
+}
+
+/* Subject Selector */
+.subject-selector {
+    max-width: 400px;
+    margin: 0 auto 2rem;
+}
+
+.subject-selector label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.subject-selector select {
+    cursor: pointer;
+}
+
+/* Face Scanner */
+.face-scanner {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.scanner-display {
+    position: relative;
+    width: 100%;
+    max-width: 640px;
+    margin: 0 auto;
+    aspect-ratio: 4/3;
+    border-radius: 20px;
+    overflow: hidden;
+    background: rgba(0, 0, 0, 0.5);
+    border: 2px solid var(--glass-border);
+}
+
+.scanner-display video,
+.scanner-display canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+.scanner-display canvas {
+    z-index: 2;
+}
+
+/* Holographic Rings */
+.hologram-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    border: 2px solid;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.scanner-display.active .hologram-ring {
+    opacity: 1;
+}
+
+.ring-1 {
+    width: 60%;
+    height: 60%;
+    border-color: rgba(0, 132, 255, 0.6);
+    animation: rotate-ring 8s linear infinite;
+}
+
+.ring-2 {
+    width: 75%;
+    height: 75%;
+    border-color: rgba(139, 92, 246, 0.5);
+    animation: rotate-ring 6s linear infinite reverse;
+}
+
+.ring-3 {
+    width: 90%;
+    height: 90%;
+    border-color: rgba(255, 0, 110, 0.4);
+    animation: rotate-ring 10s linear infinite;
+}
+
+/* Scanning Beam */
+.scan-beam {
+    position: absolute;
+    top: -100%;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg,
+            transparent,
+            rgba(0, 245, 255, 0.8),
+            transparent);
+    box-shadow: 0 0 20px rgba(0, 245, 255, 0.8);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.scanner-display.active .scan-beam {
+    opacity: 1;
+    animation: scan-line 2s linear infinite;
+}
+
+/* AI Face Overlay */
+.ai-face-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.scanner-display.active .ai-face-overlay {
+    opacity: 1;
+}
+
+.circuit-pattern {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(90deg, rgba(0, 245, 255, 0.1) 1px, transparent 1px),
+        linear-gradient(0deg, rgba(0, 245, 255, 0.1) 1px, transparent 1px);
+    background-size: 20px 20px;
+    animation: circuit-move 20s linear infinite;
+}
+
+@keyframes circuit-move {
+    0% {
+        background-position: 0 0;
+    }
+
+    100% {
+        background-position: 20px 20px;
+    }
+}
+
+/* Scanner Controls */
+.scanner-controls {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.scanner-controls .btn {
+    min-width: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+/* Scan Status */
+.scan-status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 1rem;
+    background: rgba(15, 23, 42, 0.4);
+    border-radius: 12px;
+    border: 1px solid var(--glass-border);
+}
+
+.status-indicator {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--sapphire-blue);
+    box-shadow: 0 0 15px var(--sapphire-glow);
+    animation: pulse-glow 2s infinite;
+}
+
+.scan-status.scanning .status-indicator {
+    background: var(--hot-pink);
+    box-shadow: 0 0 15px var(--hot-pink-glow);
+}
+
+.scan-status.success .status-indicator {
+    background: #10b981;
+    box-shadow: 0 0 15px rgba(16, 185, 129, 0.6);
+}
+
+/* Attendance Results */
+.attendance-results {
+    background: rgba(15, 23, 42, 0.6);
+    border-radius: 12px;
+    padding: 1.5rem;
+    border: 1px solid var(--glass-border);
+    animation: fade-in 0.5s;
+}
+
+.attendance-results h3 {
+    color: var(--sapphire-blue);
+    margin-bottom: 1rem;
+    font-size: 1.25rem;
+}
+
+#resultsList {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.result-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 1rem;
+    background: rgba(0, 132, 255, 0.1);
+    border-radius: 8px;
+    border-left: 3px solid var(--sapphire-blue);
+}
+
+.result-name {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.result-time {
+    color: var(--text-muted);
+    font-size: 0.875rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .homepage-container {
+        padding: 1rem;
+    }
+
+    .login-panels {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .face-scan-container {
+        padding: 1.5rem;
+    }
+
+    .scanner-display {
+        aspect-ratio: 1;
+    }
+
+    .scanner-controls {
+        flex-direction: column;
+    }
+
+    .scanner-controls .btn {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .homepage-header {
+        padding: 1rem 0;
+        margin-bottom: 2rem;
+    }
+
+    .logo h1 {
+        font-size: 1.25rem;
+    }
+
+    .login-panel {
+        padding: 2rem 1.5rem;
+    }
+
+    .section-title {
+        font-size: 1.5rem;
+    }
+}
